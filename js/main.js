@@ -18,9 +18,9 @@ async function init() {
     ]);
 
     // Render posts
-    const writingsList = document.getElementById("writings-list");
-    if (writingsList) {
-      renderPosts(posts, writingsList);
+    const blogList = document.getElementById("blog-list");
+    if (blogList) {
+      renderPosts(posts, blogList);
     }
 
     // Render categories

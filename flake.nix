@@ -29,7 +29,7 @@
                 prettier
                 ffmpeg
                 just
-                nodePackages.tailwindcss
+                tailwindcss_3
               ];
 
               shellHook = ''
@@ -47,20 +47,16 @@
 
               src = ./.;
 
-              nativeBuildInputs = with pkgs; [
-                nodePackages.tailwindcss
-              ];
+              # tailwind.config.js uses the v3 format.
+              nativeBuildInputs = [ pkgs.tailwindcss_3 ];
 
               buildPhase = ''
-                mkdir -p $out
-
-                tailwindcss -i ./input.css -o $out/output.css --minify
-
-                cp -r index.html category.html posts js data images $out/
+                tailwindcss -i ./input.css -o output.css --minify
               '';
 
               installPhase = ''
-                echo "Website built successfully to $out"
+                mkdir -p $out
+                cp -r index.html category.html 404.html output.css .well-known posts js data images $out/
               '';
             };
           };

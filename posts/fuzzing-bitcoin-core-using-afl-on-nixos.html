@@ -55,9 +55,9 @@
           </li>
           <li>
             <a
-              href="../index.html#writings"
+              href="../index.html#blog"
               class="hover:text-gray-600 transition-colors"
-              >Writings</a
+              >blog</a
             >
           </li>
           <li>
@@ -289,7 +289,7 @@
 > cmake --build build_fuzz
 > mkdir -p inputs/ outputs/
 > head -c 1000 /dev/urandom > inputs/input.dat
-# I had to add the -n flag 
+# I had to add the -n flag
 > FUZZ=cmpctblock afl-fuzz -n -i inputs -o outputs -- build_fuzz/bin/fuzz
               </code></pre>
 
