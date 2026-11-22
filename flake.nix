@@ -18,9 +18,12 @@
           ./nix/treefmt.nix
         ];
         perSystem =
-          { pkgs, ... }:
+          { pkgs, self', ... }:
           {
+            packages.default = pkgs.callPackage ./nix/package.nix { };
+
             devShells.default = pkgs.mkShell {
+              inputsFrom = [ self'.packages.default ];
               packages = with pkgs; [
                 bashInteractive
                 nodejs
@@ -29,7 +32,6 @@
                 prettier
                 ffmpeg
                 just
-                tailwindcss_3
               ];
 
               shellHook = ''
@@ -38,25 +40,6 @@
                 echo "Available commands:"
                 just -l
                 echo ""
-              '';
-            };
-
-            packages.default = pkgs.stdenv.mkDerivation {
-              pname = "homepage";
-              version = "1.0.0";
-
-              src = ./.;
-
-              # tailwind.config.js uses the v3 format.
-              nativeBuildInputs = [ pkgs.tailwindcss_3 ];
-
-              buildPhase = ''
-                tailwindcss -i ./input.css -o output.css --minify
-              '';
-
-              installPhase = ''
-                mkdir -p $out
-                cp -r index.html category.html 404.html output.css .well-known posts js data images $out/
               '';
             };
           };

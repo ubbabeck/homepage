@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="$if(lang)$$lang$$else$en$endif$">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>welcome - Ruben Beck</title>
+    <title>$pagetitle$ - Ruben Beck</title>
+    <meta name="description" content="$excerpt$" />
     <link rel="icon" type="image/x-icon" href="../images/favicon.ico" />
     <link
       rel="icon"
@@ -19,6 +20,11 @@
     />
     <link rel="apple-touch-icon" href="../images/profile.png" />
     <link rel="stylesheet" href="../output.css" />
+    $if(highlighting-css)$
+    <style>
+      $highlighting-css$
+    </style>
+    $endif$
   </head>
   <body class="font-mono bg-white text-black">
     <div class="max-w-3xl mx-auto px-5 py-10">
@@ -90,28 +96,27 @@
         <article>
           <div class="mb-8 pb-6 border-b border-gray-300">
             <h1 class="text-4xl font-bold uppercase tracking-widest mb-2">
-              welcome
+              $title$
             </h1>
-            <div class="flex gap-4 text-sm text-gray-600">
-              <span class="date">2025-10-11</span>
+            $if(subtitle)$
+            <p class="italic text-gray-700 mb-4">$subtitle$</p>
+            $endif$
+            <div class="flex gap-4 text-sm text-gray-600 flex-wrap">
+              <span class="date">$date$</span>
               <span class="separator">|</span>
+              $for(category)$
               <span class="category">
                 <a
-                  href="../category.html?cat=general"
+                  href="../category.html?cat=$it/lowercase$"
                   class="text-blue-600 hover:text-blue-800 underline"
-                  >General</a
+                  >$it$</a
                 >
               </span>
+              $endfor$
             </div>
           </div>
 
-          <div class="space-y-4 text-gray-800 leading-relaxed mb-8">
-            <h2 class="text-2xl font-bold uppercase tracking-wide">
-              Introduction
-            </h2>
-            <p>Personal website of ruben.</p>
-            <p>More content to come.</p>
-          </div>
+          <div class="post-body">$body$</div>
 
           <div class="pt-4 border-t border-gray-300">
             <a
@@ -140,7 +145,5 @@
         <p>&copy; 2025 Ruben Beck. Decentralized. Trustless. Permissionless.</p>
       </footer>
     </div>
-
-    <script src="../js/main.js" type="module"></script>
   </body>
 </html>

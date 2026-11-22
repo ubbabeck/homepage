@@ -5,3 +5,47 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Pandoc output carries no classes, so style post elements by tag. */
+@layer components {
+  .post-body {
+    @apply mb-8 leading-relaxed text-gray-800;
+  }
+  .post-body > * + * {
+    @apply mt-4;
+  }
+  .post-body > * + h2,
+  .post-body > * + h3 {
+    @apply mt-8;
+  }
+  .post-body h2 {
+    @apply text-2xl font-bold uppercase tracking-wide;
+  }
+  .post-body h3 {
+    @apply text-xl font-bold uppercase tracking-wide;
+  }
+  .post-body a {
+    @apply text-blue-600 underline hover:text-blue-800;
+  }
+  .post-body ul {
+    @apply list-disc pl-6;
+  }
+  .post-body ol {
+    @apply list-decimal pl-6;
+  }
+  .post-body blockquote {
+    @apply border-l-4 border-gray-300 pl-4 italic text-gray-700;
+  }
+  .post-body pre {
+    @apply overflow-x-auto rounded border border-gray-300 bg-gray-100 p-4 text-sm;
+  }
+  .post-body :not(pre) > code {
+    @apply rounded bg-gray-100 px-1;
+  }
+  .post-body img {
+    @apply h-auto max-w-full;
+  }
+  .post-body figcaption {
+    @apply mt-2 text-sm text-gray-600;
+  }
+}

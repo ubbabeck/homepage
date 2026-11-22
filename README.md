@@ -30,10 +30,10 @@ homepage/
 │   ├── renderer.js    # DOM rendering utilities
 │   └── category.js    # Category page logic
 ├── data/
-│   ├── posts.json     # Blog posts data
 │   └── categories.json # Categories data
-├── posts/
-│   └── bitcoin-lightning-network.html # Example blog post
+├── posts/             # Blog posts in Markdown
+├── templates/         # pandoc page template and posts.json generation
+├── Makefile           # Builds the site into build/site
 ├── index.html         # Homepage
 ├── category.html      # Category filter page
 └── package.json       # NPM configuration
@@ -110,36 +110,8 @@ Edit `index.html` and update:
 
 ### Creating New Blog Posts
 
-**Quick Method (Recommended):**
-
-```bash
-./new-post.sh "Your Post Title"
-```
-
-This command will:
-
-- Create a new HTML file from the template
-- Generate a URL-friendly slug
-- Show you the next steps
-
-**Manual Method:**
-
-1. Copy the template: `cp posts/bitcoin-lightning-network.html posts/my-new-post.html`
-2. Edit the new file and update the content
-3. Add metadata to `data/posts.json`:
-
-```json
-{
-  "id": "my-new-post",
-  "title": "My New Post Title",
-  "date": "2025-10-11",
-  "category": "Bitcoin",
-  "excerpt": "A brief description of the post",
-  "content": "posts/my-new-post.html"
-}
-```
-
-📖 **For detailed instructions, see [CREATING_POSTS.md](CREATING_POSTS.md)**
+Write Markdown with frontmatter in `posts/<slug>.md`; the build renders it with
+pandoc and generates `data/posts.json`. See [CREATING_POSTS.md](CREATING_POSTS.md).
 
 ### Setting Up Nostr NIP-05
 
